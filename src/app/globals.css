@@ -1,0 +1,837 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   ST. JOHN'S COLLEGE, PALAYAMKOTTAI — DEPARTMENT OF COMPUTER SCIENCE
+   DESIGN SYSTEM v1.0 ("MONOLITH & SIGNAL")
+   Visual Direction: Futuristic Digital Editorial × Premium Academic Aesthetics
+   Phase 02 — Complete Global Design Tokens & Foundation Utilities
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. PRIMITIVE PALETTE TOKENS
+   -------------------------------------------------------------------------- */
+:root {
+  /* Deep Navy Architectural Ramp */
+  --navy-950: #030712; /* Void Abyss — primary dark canvas */
+  --navy-900: #071022; /* Monolith Navy — hero & anchor bands */
+  --navy-850: #0b1730; /* Elevated Navy — dark cards & panels */
+  --navy-800: #102042; /* Structural Navy — nested containers */
+  --navy-700: #1a2f5a; /* Interactive Navy — borders & hover fill */
+  --navy-600: #284378; /* Calibrated Navy Rule */
+  --navy-500: #415f96; /* Steel Navy — secondary icons & ticks */
+
+  /* Electric Blue Primary Accent Ramp */
+  --electric-700: #0f3cc9; /* Deep Cobalt — AAA text on light (8.37:1 on #FFF) */
+  --electric-600: #1a52f0; /* Primary Electric — AA interactive & links (5.98:1 on #FFF) */
+  --electric-500: #2563eb; /* Signal Electric — AA focal CTAs (5.17:1 on #FFF) */
+  --electric-400: #5b92ff; /* Luminous Cobalt — AA text/links on dark (6.33:1 on #071022) */
+  --electric-300: #8ab3ff; /* Halo Blue — AAA dark accent (9.01:1 on #071022) */
+  --electric-200: #bdd4ff; /* Ice Cobalt */
+  --electric-100: #dce7ff; /* Electric Wash — AAA w/ #071022 (15.29:1) */
+
+  /* Signal Cyan Precision Accent Ramp */
+  --cyan-700: #0e7490; /* Deep Telemetry Cyan — AA text on light (5.36:1 on #FFF) */
+  --cyan-600: #0891b2; /* Calibrated Cyan — borders/UI, AA w/ dark ink (5.16:1 on #071022) */
+  --cyan-500: #06b6d4; /* Signal Cyan — active pulse core (7.82:1 on #071022) */
+  --cyan-400: #22d3ee; /* Bright Cyan — AAA text/accent on dark (10.50:1 on #071022) */
+  --cyan-300: #67e8f9; /* Luminous Frost — glow cores & selection (13.10:1 on #071022) */
+  --cyan-200: #a5f3fc; /* Mist Cyan */
+  --cyan-100: #cffafe; /* Cyan Frost Wash (16.96:1 w/ #071022) */
+
+  /* Refined Light / Archival Paper Surfaces */
+  --surface-pure: #ffffff;
+  --surface-porcelain: #f6f8fc;
+  --surface-mist: #edf2fa;
+  --surface-ice: #e1eafa;
+  --surface-slate: #cbd7ec;
+  --surface-hairline: #d6e0f0;
+
+  /* Editorial Ink Scale */
+  --ink-950: #071022; /* Primary Light-Mode Ink (>17:1) */
+  --ink-800: #1b2a47; /* Strong Heading Ink (>13:1) */
+  --ink-700: #2e3e5c; /* Secondary Body Ink (~9.5:1) */
+  --ink-500: #4f6180; /* Muted Metadata Ink (~5.8:1 AA) */
+  --ink-400: #6f819e; /* Tertiary / Caption Decorative */
+  --ink-300: #99a9c4; /* Disabled / Hairline Text */
+
+  /* Dark-Mode Inverse Ink Scale */
+  --ink-dark-primary: #f2f6fc; /* >17:1 on navy-900 */
+  --ink-dark-secondary: #b9c8e4; /* ~10.5:1 on navy-900 */
+  --ink-dark-muted: #869bc2; /* ~6.3:1 AA on navy-900 */
+  --ink-dark-subtle: #5a729e; /* Decorative ticks & indices */
+
+  /* Semantic Status Tokens */
+  --status-success: #047857;
+  --status-success-bg: #ecfdf5;
+  --status-success-dark: #34d399;
+
+  --status-warning: #b45309;
+  --status-warning-bg: #fffbeb;
+  --status-warning-dark: #fbbf24;
+
+  --status-danger: #be123c;
+  --status-danger-bg: #fff1f2;
+  --status-danger-dark: #fb7185;
+
+  --status-info: #0e7490;
+  --status-info-bg: #ecfeff;
+  --status-info-dark: #22d3ee;
+
+  /* ------------------------------------------------------------------------
+     2. SEMANTIC ROLE TOKENS (LIGHT EDITORIAL DEFAULT)
+     ------------------------------------------------------------------------ */
+  --color-canvas: var(--surface-porcelain);
+  --color-canvas-elevated: var(--surface-pure);
+  --color-canvas-recessed: var(--surface-mist);
+  --color-canvas-tinted: var(--surface-ice);
+
+  --color-text-primary: var(--ink-950);
+  --color-text-secondary: var(--ink-700);
+  --color-text-muted: var(--ink-500);
+  --color-text-inverse: var(--ink-dark-primary);
+
+  --color-accent-primary: var(--electric-600);
+  --color-accent-primary-hover: var(--electric-700);
+  --color-accent-signal: var(--cyan-700);
+  --color-accent-glow: rgba(37, 99, 235, 0.22);
+  --color-cyan-glow: rgba(6, 182, 212, 0.22);
+
+  --color-border-subtle: rgba(7, 16, 34, 0.09);
+  --color-border-default: rgba(7, 16, 34, 0.14);
+  --color-border-strong: rgba(7, 16, 34, 0.26);
+  --color-border-accent: rgba(26, 82, 240, 0.34);
+
+  --color-focus-ring: var(--electric-600);
+  --color-focus-offset: var(--surface-porcelain);
+
+  /* ------------------------------------------------------------------------
+     3. TYPOGRAPHY TOKENS
+     ------------------------------------------------------------------------ */
+  --font-display: var(--font-space-grotesk), "Space Grotesk", ui-sans-serif,
+    system-ui, sans-serif;
+  --font-editorial: var(--font-instrument-serif), "Instrument Serif", Georgia,
+    "Times New Roman", serif;
+  --font-sans: var(--font-dm-sans), "DM Sans", ui-sans-serif, system-ui,
+    -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace,
+    SFMono-Regular, Menlo, monospace;
+
+  /* Fluid Editorial Type Scale */
+  --text-masthead: clamp(2.35rem, 7.6vw, 6.75rem); /* 37.6px → 108px */
+  --text-display: clamp(2rem, 5vw, 4.5rem); /* 32px → 72px */
+  --text-h1: clamp(1.95rem, 3.8vw, 3.25rem); /* 31px → 52px */
+  --text-h2: clamp(1.5rem, 2.6vw, 2.25rem); /* 24px → 36px */
+  --text-h3: clamp(1.25rem, 1.8vw, 1.625rem); /* 20px → 26px */
+  --text-h4: clamp(1.0625rem, 1.25vw, 1.25rem); /* 17px → 20px */
+  --text-lead: clamp(1.0625rem, 1.35vw, 1.3125rem); /* 17px → 21px */
+  --text-body: 1rem; /* 16px */
+  --text-body-sm: 0.875rem; /* 14px */
+  --text-caption: 0.8125rem; /* 13px */
+  --text-label: 0.75rem; /* 12px */
+  --text-micro: 0.6875rem; /* 11px */
+
+  /* Line Heights */
+  --leading-none: 0.94;
+  --leading-display: 1.02;
+  --leading-tight: 1.14;
+  --leading-snug: 1.3;
+  --leading-body: 1.65;
+  --leading-loose: 1.8;
+
+  /* Letter Spacing */
+  --tracking-masthead: -0.045em;
+  --tracking-display: -0.035em;
+  --tracking-tight: -0.02em;
+  --tracking-normal: -0.005em;
+  --tracking-wide: 0.06em;
+  --tracking-label: 0.14em;
+  --tracking-mono: 0.08em;
+
+  /* ------------------------------------------------------------------------
+     4. SPACING, LAYOUT & GRID TOKENS
+     ------------------------------------------------------------------------ */
+  --space-0: 0rem;
+  --space-1: 0.25rem; /* 4px */
+  --space-2: 0.5rem; /* 8px */
+  --space-3: 0.75rem; /* 12px */
+  --space-4: 1rem; /* 16px */
+  --space-5: 1.25rem; /* 20px */
+  --space-6: 1.5rem; /* 24px */
+  --space-8: 2rem; /* 32px */
+  --space-10: 2.5rem; /* 40px */
+  --space-12: 3rem; /* 48px */
+  --space-16: 4rem; /* 64px */
+  --space-20: 5rem; /* 80px */
+  --space-24: 6rem; /* 96px */
+  --space-32: 8rem; /* 128px */
+
+  /* Fluid Section Rhythm */
+  --space-section-sm: clamp(3rem, 5vw, 4.5rem);
+  --space-section-md: clamp(4.5rem, 7.5vw, 7rem);
+  --space-section-lg: clamp(6rem, 10vw, 9.5rem);
+
+  /* Layout Containers & Gutters */
+  --container-editorial: 92rem; /* 1472px */
+  --container-wide: 82rem; /* 1312px */
+  --container-content: 72rem; /* 1152px */
+  --container-prose: 44rem; /* 704px */
+  --gutter-page: clamp(1.25rem, 4vw, 3.5rem);
+  --gutter-grid: clamp(1rem, 2vw, 1.75rem);
+
+  /* ------------------------------------------------------------------------
+     5. BORDER RADIUS TOKENS (ARCHITECTURAL PRECISION)
+     ------------------------------------------------------------------------ */
+  --radius-none: 0px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-pill: 9999px;
+
+  /* ------------------------------------------------------------------------
+     6. ELEVATION, SHADOW & GLOW TOKENS
+     ------------------------------------------------------------------------ */
+  --shadow-hairline: 0 0 0 1px var(--color-border-subtle);
+  --shadow-sm: 0 1px 2px rgba(7, 16, 34, 0.05),
+    0 4px 12px -4px rgba(7, 16, 34, 0.06);
+  --shadow-md: 0 2px 6px rgba(7, 16, 34, 0.05),
+    0 14px 32px -10px rgba(7, 16, 34, 0.12);
+  --shadow-lg: 0 8px 20px -6px rgba(7, 16, 34, 0.08),
+    0 28px 60px -18px rgba(7, 16, 34, 0.2);
+  --elevation-editorial: 0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 22px 48px -20px rgba(7, 16, 34, 0.18);
+  --elevation-depth-dark: 0 1px 0 rgba(148, 184, 255, 0.12) inset,
+    0 24px 64px -20px rgba(0, 0, 0, 0.65);
+  --elevation-glow-blue: 0 0 0 1px rgba(91, 146, 255, 0.35),
+    0 12px 36px -8px rgba(37, 99, 235, 0.42);
+  --elevation-glow-cyan: 0 0 0 1px rgba(34, 211, 238, 0.4),
+    0 10px 32px -8px rgba(6, 182, 212, 0.42);
+
+  /* Signature Multi-Stop Gradients */
+  --gradient-signal: linear-gradient(
+    110deg,
+    var(--electric-500) 0%,
+    var(--cyan-400) 100%
+  );
+  --gradient-cobalt-deep: linear-gradient(
+    135deg,
+    var(--navy-950) 0%,
+    var(--navy-850) 48%,
+    #0e2654 100%
+  );
+  --gradient-editorial-rule: linear-gradient(
+    90deg,
+    var(--electric-600) 0%,
+    var(--cyan-400) 45%,
+    transparent 100%
+  );
+  --gradient-editorial-rule-light: linear-gradient(
+    90deg,
+    var(--electric-500) 0%,
+    var(--cyan-500) 35%,
+    rgba(7, 16, 34, 0.08) 100%
+  );
+
+  /* ------------------------------------------------------------------------
+     7. Z-INDEX SCALE
+     ------------------------------------------------------------------------ */
+  --z-base: 0;
+  --z-raised: 10;
+  --z-sticky: 30;
+  --z-overlay: 50;
+  --z-modal: 70;
+  --z-skip-link: 100;
+
+  /* ------------------------------------------------------------------------
+     8. MOTION & TRANSITION TOKENS
+     ------------------------------------------------------------------------ */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-snappy: cubic-bezier(0.2, 0, 0, 1);
+  --ease-entrance: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-ambient: cubic-bezier(0.45, 0, 0.55, 1);
+
+  --duration-instant: 120ms;
+  --duration-fast: 200ms;
+  --duration-base: 320ms;
+  --duration-slow: 560ms;
+  --duration-ambient: 9s;
+}
+
+/* --------------------------------------------------------------------------
+   DARK REGISTER OVERRIDE (for theme toggle or scoped dark bands)
+   -------------------------------------------------------------------------- */
+[data-theme="dark"],
+.ds-surface-dark,
+.ds-surface-abyss {
+  color-scheme: dark;
+  --color-canvas: var(--navy-900);
+  --color-canvas-elevated: var(--navy-850);
+  --color-canvas-recessed: var(--navy-950);
+  --color-canvas-tinted: var(--navy-800);
+
+  --color-text-primary: var(--ink-dark-primary);
+  --color-text-secondary: var(--ink-dark-secondary);
+  --color-text-muted: var(--ink-dark-muted);
+
+  --color-accent-primary: var(--electric-400);
+  --color-accent-primary-hover: var(--electric-300);
+  --color-accent-signal: var(--cyan-400);
+
+  --color-border-subtle: rgba(148, 184, 255, 0.12);
+  --color-border-default: rgba(148, 184, 255, 0.2);
+  --color-border-strong: rgba(148, 184, 255, 0.34);
+  --color-border-accent: rgba(34, 211, 238, 0.42);
+
+  --color-focus-ring: var(--cyan-400);
+  --color-focus-offset: var(--navy-950);
+}
+
+/* --------------------------------------------------------------------------
+   9. TAILWIND v4 @THEME BRIDGE
+   Exposes design system tokens cleanly as Tailwind utilities (bg-navy-900, etc.)
+   -------------------------------------------------------------------------- */
+@theme inline {
+  --color-navy-950: var(--navy-950);
+  --color-navy-900: var(--navy-900);
+  --color-navy-850: var(--navy-850);
+  --color-navy-800: var(--navy-800);
+  --color-navy-700: var(--navy-700);
+  --color-navy-600: var(--navy-600);
+  --color-navy-500: var(--navy-500);
+
+  --color-electric-700: var(--electric-700);
+  --color-electric-600: var(--electric-600);
+  --color-electric-500: var(--electric-500);
+  --color-electric-400: var(--electric-400);
+  --color-electric-300: var(--electric-300);
+  --color-electric-200: var(--electric-200);
+  --color-electric-100: var(--electric-100);
+
+  --color-cyan-700: var(--cyan-700);
+  --color-cyan-600: var(--cyan-600);
+  --color-cyan-500: var(--cyan-500);
+  --color-cyan-400: var(--cyan-400);
+  --color-cyan-300: var(--cyan-300);
+  --color-cyan-200: var(--cyan-200);
+  --color-cyan-100: var(--cyan-100);
+
+  --color-surface-pure: var(--surface-pure);
+  --color-surface-porcelain: var(--surface-porcelain);
+  --color-surface-mist: var(--surface-mist);
+  --color-surface-ice: var(--surface-ice);
+  --color-surface-slate: var(--surface-slate);
+
+  --color-surface-canvas: var(--color-canvas);
+  --color-ink: var(--color-text-primary);
+  --color-ink-secondary: var(--color-text-secondary);
+  --color-ink-muted: var(--color-text-muted);
+
+  --font-display: var(--font-space-grotesk), "Space Grotesk", ui-sans-serif,
+    system-ui, sans-serif;
+  --font-editorial: var(--font-instrument-serif), "Instrument Serif", Georgia,
+    "Times New Roman", serif;
+  --font-sans: var(--font-dm-sans), "DM Sans", ui-sans-serif, system-ui,
+    -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace,
+    SFMono-Regular, Menlo, monospace;
+
+  --radius-editorial: var(--radius-sm);
+  --radius-panel: var(--radius-md);
+  --radius-float: var(--radius-lg);
+
+  --shadow-editorial: var(--elevation-editorial);
+  --shadow-glow-blue: var(--elevation-glow-blue);
+  --shadow-glow-cyan: var(--elevation-glow-cyan);
+}
+
+/* --------------------------------------------------------------------------
+   10. GLOBAL BASE & ACCESSIBILITY RULES
+   -------------------------------------------------------------------------- */
+@layer base {
+  html {
+    color-scheme: light;
+    scroll-behavior: smooth;
+    background-color: var(--color-canvas);
+    color: var(--color-text-primary);
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-text-primary);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--leading-body);
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: var(--tracking-tight);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  code,
+  kbd,
+  pre,
+  samp {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-focus-ring);
+    outline-offset: 3px;
+    border-radius: var(--radius-xs);
+  }
+
+  /* Refined scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--surface-mist);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--surface-slate);
+    border: 2px solid var(--surface-mist);
+    border-radius: var(--radius-pill);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--electric-500);
+  }
+}
+
+/* Skip Link for Keyboard Accessibility */
+.ds-skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: var(--z-skip-link);
+  transform: translateY(-200%);
+  background: var(--navy-950);
+  color: var(--cyan-300);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  font-weight: 500;
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  padding: 0.75rem 1.25rem;
+  border: 1px solid var(--cyan-400);
+  border-radius: var(--radius-xs);
+  box-shadow: var(--elevation-glow-cyan);
+  transition: transform var(--duration-fast) var(--ease-snappy);
+}
+
+.ds-skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+/* --------------------------------------------------------------------------
+   11. REUSABLE LAYOUT & TYPOGRAPHY CLASSES
+   -------------------------------------------------------------------------- */
+.ds-container {
+  width: 100%;
+  max-width: var(--container-editorial);
+  margin-inline: auto;
+  padding-inline: var(--gutter-page);
+}
+
+.ds-container-wide {
+  width: 100%;
+  max-width: var(--container-wide);
+  margin-inline: auto;
+  padding-inline: var(--gutter-page);
+}
+
+.ds-container-prose {
+  width: 100%;
+  max-width: var(--container-prose);
+  margin-inline: auto;
+}
+
+.ds-editorial-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--gutter-grid);
+}
+
+.ds-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.ds-type-masthead {
+  font-family: var(--font-display);
+  font-size: var(--text-masthead);
+  line-height: var(--leading-none);
+  letter-spacing: var(--tracking-masthead);
+  font-weight: 600;
+}
+
+.ds-type-display {
+  font-family: var(--font-display);
+  font-size: var(--text-display);
+  line-height: var(--leading-display);
+  letter-spacing: var(--tracking-display);
+  font-weight: 600;
+}
+
+.ds-type-serif-accent {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+
+.ds-type-label {
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  line-height: 1.25;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.ds-gradient-text-signal {
+  background: linear-gradient(
+    110deg,
+    var(--electric-400) 0%,
+    var(--cyan-300) 58%,
+    #eef8ff 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.ds-gradient-text-cobalt {
+  background: linear-gradient(
+    110deg,
+    var(--navy-900) 0%,
+    var(--electric-600) 56%,
+    var(--cyan-600) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* --------------------------------------------------------------------------
+   12. SURFACES, ATMOSPHERIC BACKGROUNDS & TEXTURES
+   -------------------------------------------------------------------------- */
+.ds-surface-paper {
+  background-color: var(--surface-porcelain);
+  color: var(--ink-950);
+}
+
+.ds-surface-pure {
+  background-color: var(--surface-pure);
+  color: var(--ink-950);
+}
+
+.ds-surface-mist {
+  background-color: var(--surface-mist);
+  color: var(--ink-950);
+}
+
+.ds-surface-dark {
+  background-color: var(--navy-900);
+  color: var(--ink-dark-primary);
+}
+
+.ds-surface-abyss {
+  background-color: var(--navy-950);
+  color: var(--ink-dark-primary);
+}
+
+/* Layered Frosted Glass */
+.ds-glass-light {
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.84) 0%,
+    rgba(241, 246, 255, 0.62) 100%
+  );
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow: var(--elevation-editorial);
+}
+
+.ds-glass-dark {
+  background: linear-gradient(
+    160deg,
+    rgba(16, 32, 66, 0.68) 0%,
+    rgba(7, 16, 34, 0.82) 100%
+  );
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  border: 1px solid rgba(148, 184, 255, 0.18);
+  box-shadow: var(--elevation-depth-dark);
+}
+
+/* Architectural Drafting Grids */
+.ds-bg-grid-dark {
+  background-image: linear-gradient(
+      to right,
+      rgba(91, 146, 255, 0.08) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      rgba(91, 146, 255, 0.08) 1px,
+      transparent 1px
+    );
+  background-size: 64px 64px;
+}
+
+.ds-bg-grid-light {
+  background-image: linear-gradient(
+      to right,
+      rgba(7, 16, 34, 0.05) 1px,
+      transparent 1px
+    ),
+    linear-gradient(to bottom, rgba(7, 16, 34, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Precision Dot Telemetry Matrix */
+.ds-bg-dots-dark {
+  background-image: radial-gradient(
+    rgba(34, 211, 238, 0.24) 1px,
+    transparent 1px
+  );
+  background-size: 20px 20px;
+}
+
+.ds-bg-dots-light {
+  background-image: radial-gradient(
+    rgba(26, 82, 240, 0.18) 1px,
+    transparent 1px
+  );
+  background-size: 20px 20px;
+}
+
+/* Deep Navy Atmospheric Luminescence Mesh */
+.ds-bg-mesh-navy {
+  background-color: var(--navy-950);
+  background-image: radial-gradient(
+      ellipse 70% 58% at 16% 18%,
+      rgba(26, 82, 240, 0.28) 0%,
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse 52% 48% at 86% 24%,
+      rgba(6, 182, 212, 0.22) 0%,
+      transparent 58%
+    ),
+    radial-gradient(
+      ellipse 60% 50% at 62% 96%,
+      rgba(15, 60, 201, 0.2) 0%,
+      transparent 62%
+    ),
+    linear-gradient(180deg, #030712 0%, #071022 65%, #0a1732 100%);
+}
+
+/* Subtle Editorial Print Grain Overlay (SVG data URI, zero external request) */
+.ds-grain {
+  position: relative;
+  isolation: isolate;
+}
+
+.ds-grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+/* Editorial Rules & Blueprint Corner Crosshair Brackets */
+.ds-rule-signal {
+  height: 1px;
+  width: 100%;
+  background: var(--gradient-editorial-rule);
+}
+
+.ds-rule-light {
+  height: 1px;
+  width: 100%;
+  background: var(--gradient-editorial-rule-light);
+}
+
+.ds-corner-ticks {
+  position: relative;
+}
+
+.ds-corner-ticks::before,
+.ds-corner-ticks::after {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+  border-color: var(--cyan-400);
+  opacity: 0.85;
+}
+
+.ds-corner-ticks::before {
+  top: 0;
+  left: 0;
+  border-top: 2px solid;
+  border-left: 2px solid;
+}
+
+.ds-corner-ticks::after {
+  right: 0;
+  bottom: 0;
+  border-right: 2px solid;
+  border-bottom: 2px solid;
+}
+
+.ds-corner-ticks-dark::before,
+.ds-corner-ticks-dark::after {
+  border-color: var(--electric-600);
+}
+
+/* --------------------------------------------------------------------------
+   13. MOTION KEYFRAMES & INTERACTION UTILITIES (GPU-COMPOSITED)
+   Animates transform and opacity only to avoid main-thread paint/layout thrash.
+   -------------------------------------------------------------------------- */
+@keyframes ds-pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.72;
+  }
+  70%,
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+@keyframes ds-drift-slow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes ds-scan-sweep {
+  0% {
+    transform: translate3d(-120%, 0, 0);
+  }
+  100% {
+    transform: translate3d(260%, 0, 0);
+  }
+}
+
+@keyframes ds-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.ds-pulse-dot {
+  position: relative;
+  display: inline-block;
+}
+
+.ds-pulse-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-color: var(--cyan-400);
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation: ds-pulse-ring 2.2s var(--ease-editorial) infinite;
+}
+
+.ds-animate-drift {
+  will-change: transform;
+  animation: ds-drift-slow var(--duration-ambient) var(--ease-ambient) infinite;
+}
+
+.ds-animate-scan {
+  position: relative;
+  overflow: hidden;
+}
+
+.ds-animate-scan::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(34, 211, 238, 0.24) 50%,
+    transparent 100%
+  );
+  will-change: transform;
+  animation: ds-scan-sweep 4.2s var(--ease-editorial) infinite;
+  pointer-events: none;
+}
+
+.ds-hover-lift {
+  transition: transform var(--duration-base) var(--ease-editorial),
+    box-shadow var(--duration-base) var(--ease-editorial),
+    border-color var(--duration-base) var(--ease-editorial);
+}
+
+.ds-hover-lift:hover {
+  transform: translate3d(0, -4px, 0);
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-border-accent);
+}
+
+/* Reduced Motion Respect (WCAG 2.3.3) */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .ds-pulse-dot::after,
+  .ds-animate-drift,
+  .ds-animate-scan::before {
+    animation: none !important;
+    opacity: 0;
+    will-change: auto;
+  }
+
+  .ds-hover-lift,
+  .ds-skip-link {
+    transition-duration: 0.01ms !important;
+  }
+
+  .ds-hover-lift:hover {
+    transform: none !important;
+  }
+}
