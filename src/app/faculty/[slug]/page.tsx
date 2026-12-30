@@ -113,15 +113,29 @@ export default async function FacultyDetailPage({ params }: Props) {
                             </div>
 
                             {member.profilePdf && (
-                                <a
-                                    href={member.profilePdf}
-                                    target="_blank"
-                                    rel="noreferrer"
-                                    className="mt-6 inline-flex items-center gap-2 rounded-lg bg-cyan-300 px-5 py-3 text-sm font-bold text-[#071426] transition hover:bg-white"
-                                >
-                                    <Download size={17} />
-                                    View Official Profile
-                                </a>
+                                <div className="mt-6 flex flex-wrap gap-3">
+                                    <a
+                                        href={member.profilePdf}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        referrerPolicy="no-referrer"
+                                        className="inline-flex items-center justify-center gap-2 rounded-xl bg-cyan-300 px-5 py-3 text-sm font-bold text-[#071426] transition-all duration-300 hover:bg-white"
+                                    >
+                                        <Download size={17} />
+                                        View Official Profile
+                                    </a>
+
+                                    <a
+                                        href={member.profilePdf}
+                                        download
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="inline-flex items-center justify-center gap-2 rounded-xl border border-cyan-300/40 px-5 py-3 text-sm font-semibold text-cyan-300 transition-all duration-300 hover:bg-cyan-300 hover:text-[#071426]"
+                                    >
+                                        <Download size={17} />
+                                        Download PDF
+                                    </a>
+                                </div>
                             )}
                         </div>
                     </div>
