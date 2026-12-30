@@ -1,83 +1,112 @@
-import { UserRound } from "lucide-react";
-import { Reveal } from "@/components/ui/Reveal";
-import { SectionHeading } from "@/components/ui/SectionHeading";
 
-const facultySlots = [
-  {
-    slotId: "FAC-01",
-    roleLabel: "Head of Department — Slot",
-    note: "Verified name, qualifications, portrait & profile pending.",
-  },
-  {
-    slotId: "FAC-02",
-    roleLabel: "Faculty Profile — Slot",
-    note: "Verified designation, areas of interest & photo pending.",
-  },
-  {
-    slotId: "FAC-03",
-    roleLabel: "Faculty Profile — Slot",
-    note: "Verified designation, areas of interest & photo pending.",
-  },
-  {
-    slotId: "FAC-04",
-    roleLabel: "Faculty Profile — Slot",
-    note: "Verified designation, areas of interest & photo pending.",
-  },
-];
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowUpRight, GraduationCap } from "lucide-react";
+import { Reveal } from "@/components/ui/Reveal";
+import { faculty } from "@/content/faculty";
 
 export function FacultyPreview() {
+  const featuredFaculty = faculty
+    .filter((member) => member.image)
+    .slice(0, 3);
+
   return (
     <section
       id="faculty"
       aria-labelledby="faculty-heading"
-      className="ds-surface-pure border-b border-[var(--color-border-subtle)] py-[var(--space-section-md)]"
+      className="ds-surface-pure border-b border-[var(--color-border-subtle)] py-14 md:py-16"
     >
       <div className="ds-container">
-        <div id="faculty-heading" className="sr-only">
-          Faculty Introduction
+
+        {/* Compact Section Heading */}
+        <div className="mb-8 flex flex-col justify-between gap-5 border-b border-[var(--color-border-subtle)] pb-6 md:flex-row md:items-end">
+          <div>
+            <p className="mb-2 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-[var(--electric-700)]">
+              § 04 — Academic Leadership
+            </p>
+
+            <h2
+              id="faculty-heading"
+              className="font-display text-3xl font-semibold tracking-tight text-[var(--ink-950)] md:text-5xl"
+            >
+              Meet Our{" "}
+              <span className="font-editorial italic font-normal text-[var(--electric-700)]">
+                Faculty
+              </span>
+            </h2>
+          </div>
+
+          <Link
+            href="/faculty"
+            className="inline-flex w-fit items-center gap-2 border-b border-[var(--color-border-default)] pb-2 font-mono text-xs font-medium uppercase tracking-wider text-[var(--ink-950)] transition-colors hover:border-[var(--electric-700)] hover:text-[var(--electric-700)]"
+          >
+            Full Faculty Directory
+            <ArrowUpRight size={15} />
+          </Link>
         </div>
 
-        <SectionHeading
-          index="04"
-          eyebrow="ACADEMIC LEADERSHIP"
-          title="Meet Our"
-          titleAccent="Faculty"
-          description="Directory preview prepared for verified faculty profiles. No names, designations, photographs, or credentials are invented."
-          action={{ label: "Full Faculty Directory", href: "/faculty" }}
-        />
+        {/* Compact Faculty Cards */}
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+          {featuredFaculty.map((member, idx) => (
+            <Reveal key={member.id} delay={idx * 0.06}>
+              <Link
+                href={`/faculty/${member.slug}`}
+                className="group flex h-full items-center gap-4 rounded-xl border border-[var(--color-border-default)] bg-[var(--surface-porcelain)] p-3 transition-all duration-300 hover:-translate-y-1 hover:border-[var(--color-border-accent)] hover:shadow-lg"
+              >
+                {/* Small Faculty Portrait */}
+                <div className="relative h-28 w-24 shrink-0 overflow-hidden rounded-lg bg-[var(--surface-mist)]">
+                  <Image
+                    src={member.image}
+                    alt={`Portrait of ${member.name}`}
+                    fill
+                    sizes="96px"
+                    className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                  />
 
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {facultySlots.map((member, idx) => (
-            <Reveal key={member.slotId} delay={idx * 0.06}>
-              <article className="ds-hover-lift flex h-full flex-col overflow-hidden rounded-[var(--radius-md)] border border-[var(--color-border-default)] bg-[var(--surface-porcelain)]">
-                {/* Portrait Placeholder Frame */}
-                <div className="ds-bg-dots-light relative flex aspect-[4/3] items-center justify-center border-b border-[var(--color-border-subtle)] bg-[var(--surface-mist)]">
-                  <div className="flex h-16 w-16 items-center justify-center rounded-full border border-dashed border-[var(--electric-600)] bg-[var(--surface-pure)] text-[var(--electric-700)]">
-                    <UserRound className="h-7 w-7" aria-hidden="true" />
-                  </div>
-                  <span className="absolute top-3 left-3 rounded-[var(--radius-xs)] bg-[var(--navy-900)] px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.08em] text-[var(--cyan-300)]">
-                    {member.slotId}
-                  </span>
+                  {member.isHod && (
+                    <span className="absolute inset-x-1 bottom-1 rounded bg-[#071426]/90 px-1 py-1 text-center font-mono text-[8px] font-semibold uppercase tracking-wide text-cyan-200">
+                      HOD
+                    </span>
+                  )}
                 </div>
 
-                {/* Metadata */}
-                <div className="flex flex-1 flex-col justify-between p-5">
-                  <div>
-                    <h3 className="font-display text-[1.0625rem] font-semibold text-[var(--ink-950)]">
-                      {member.roleLabel}
-                    </h3>
-                    <p className="mt-2 text-[var(--text-body-sm)] leading-[var(--leading-body)] text-[var(--ink-500)]">
-                      {member.note}
+                {/* Faculty Information */}
+                <div className="min-w-0 flex-1 py-1">
+                  <p className="mb-2 font-mono text-[9px] uppercase tracking-widest text-[var(--electric-700)]">
+                    {member.isHod ? "Department Head" : "Faculty Member"}
+                  </p>
+
+                  <h3 className="font-display text-sm font-semibold leading-snug text-[var(--ink-950)] transition-colors group-hover:text-[var(--electric-700)]">
+                    {member.name}
+                  </h3>
+
+                  <p className="mt-1 text-xs leading-relaxed text-[var(--ink-700)]">
+                    {member.role}
+                  </p>
+
+                  <div className="mt-2 flex items-start gap-1.5">
+                    <GraduationCap
+                      size={14}
+                      className="mt-0.5 shrink-0 text-[var(--electric-700)]"
+                    />
+                    <p className="text-[10px] leading-relaxed text-[var(--ink-500)]">
+                      {member.qualification}
                     </p>
                   </div>
-                  <p className="mt-5 border-t border-[var(--color-border-subtle)] pt-3 font-mono text-[10px] uppercase tracking-[0.08em] text-[var(--cyan-700)]">
-                    Profile Pending Submission
-                  </p>
+
+                  <span className="mt-3 inline-flex items-center gap-1 font-mono text-[9px] font-semibold uppercase tracking-wider text-[var(--electric-700)]">
+                    View Profile
+                    <ArrowUpRight
+                      size={12}
+                      className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
+                    />
+                  </span>
                 </div>
-              </article>
+              </Link>
             </Reveal>
           ))}
         </div>
+
       </div>
     </section>
   );

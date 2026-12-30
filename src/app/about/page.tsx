@@ -207,7 +207,9 @@ export default function AcademicsPage() {
 
           <p className="mt-8 text-sm leading-relaxed text-[var(--ink-500)]">
             Note: Detailed syllabi and admission requirements will be added
-            after the department's official documents are verified.
+
+            after the department&apos;s official documents are verified.
+
           </p>
         </div>
       </section>

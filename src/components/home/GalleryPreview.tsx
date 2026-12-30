@@ -1,104 +1,146 @@
-import { Image as ImageIcon } from "lucide-react";
-import { Reveal } from "@/components/ui/Reveal";
-import { SectionHeading } from "@/components/ui/SectionHeading";
 
-const galleryFrames = [
-  {
-    id: "IMG-01",
-    label: "Featured Campus / Department Frame",
-    caption: "Approved high-resolution visual pending.",
-    spanClass: "col-span-12 lg:col-span-7 lg:row-span-2 min-h-[20rem] lg:min-h-full",
-    dark: true,
-  },
-  {
-    id: "IMG-02",
-    label: "Laboratory / Computing Frame",
-    caption: "Approved lab photograph pending.",
-    spanClass: "col-span-12 sm:col-span-6 lg:col-span-5 min-h-[12.5rem]",
-    dark: false,
-  },
-  {
-    id: "IMG-03",
-    label: "Seminar / Event Frame",
-    caption: "Approved event documentation pending.",
-    spanClass: "col-span-12 sm:col-span-6 lg:col-span-5 min-h-[12.5rem]",
-    dark: false,
-  },
-];
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { motion } from "framer-motion";
+import { ArrowUpRight, Camera, Images } from "lucide-react";
+import { galleryYears } from "@/content/gallery";
+import { Reveal } from "@/components/ui/Reveal";
 
 export function GalleryPreview() {
   return (
     <section
       id="gallery"
-      aria-labelledby="gallery-heading"
-      className="ds-surface-paper border-b border-[var(--color-border-subtle)] py-[var(--space-section-md)]"
+      className="relative overflow-hidden bg-[#081426] py-20 text-white"
     >
-      <div className="ds-container">
-        <div id="gallery-heading" className="sr-only">
-          Gallery Preview
+      <div className="pointer-events-none absolute -left-40 top-40 h-80 w-80 rounded-full bg-blue-600/10 blur-[120px]" />
+      <div className="pointer-events-none absolute -right-40 bottom-20 h-80 w-80 rounded-full bg-cyan-500/10 blur-[120px]" />
+
+      <div className="relative mx-auto max-w-7xl px-6">
+        <Reveal>
+          <div className="mb-12 flex flex-col justify-between gap-5 md:flex-row md:items-end">
+            <div>
+              <div className="mb-3 flex items-center gap-3 text-cyan-400">
+                <Camera size={16} />
+                <span className="text-[11px] font-semibold tracking-[0.3em]">
+                  MOMENTS THAT MATTER
+                </span>
+              </div>
+
+              <h2 className="text-4xl font-bold md:text-5xl">
+                Beyond the
+                <span className="block text-cyan-400">Classroom.</span>
+              </h2>
+
+              <p className="mt-3 max-w-lg text-sm leading-6 text-slate-400">
+                Experiences, celebrations and memories from our department.
+              </p>
+            </div>
+
+            <Link
+              href="/gallery"
+              className="flex w-fit items-center gap-2 text-sm text-cyan-300 transition hover:text-white"
+            >
+              Explore Gallery <ArrowUpRight size={16} />
+            </Link>
+          </div>
+        </Reveal>
+
+        <div className="space-y-16">
+          {galleryYears.map((year, yearIndex) => (
+            <div key={year.year}>
+              <Reveal>
+                <div className="mb-7 flex items-center gap-4">
+                  <span className="text-[10px] tracking-[0.25em] text-cyan-400">
+                    YEAR 0{yearIndex + 1}
+                  </span>
+
+                  <div className="h-px flex-1 bg-white/10" />
+
+                  <h3 className="text-xl font-bold">{year.year}</h3>
+                </div>
+              </Reveal>
+
+              <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+                {year.items.map((item, index) => (
+                  <motion.div
+                    key={item.id}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{
+                      duration: 0.4,
+                      delay: (index % 4) * 0.06,
+                    }}
+                    className="group"
+                    style={{ perspective: "900px" }}
+                  >
+                    <motion.article
+                      whileHover={{
+                        y: -7,
+                        rotateX: 3,
+                        rotateY: index % 2 === 0 ? -3 : 3,
+                        scale: 1.02,
+                      }}
+                      transition={{
+                        type: "spring",
+                        stiffness: 200,
+                        damping: 18,
+                      }}
+                      style={{ transformStyle: "preserve-3d" }}
+                      className="overflow-hidden rounded-xl border border-cyan-300/15 bg-[#10243b] p-1.5 shadow-lg transition-colors group-hover:border-cyan-300/50"
+                    >
+                      <Link
+                        href={`/gallery#${item.id}`}
+                        className="block"
+                      >
+                        <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-slate-800">
+                          <Image
+                            src={item.images[0]}
+                            alt={item.title}
+                            fill
+                            sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                            className="object-cover transition-transform duration-500 group-hover:scale-110"
+                          />
+
+                          <span className="absolute left-2 top-2 rounded-full bg-[#081426]/80 px-2 py-1 text-[9px] text-cyan-200 backdrop-blur">
+                            {item.category}
+                          </span>
+
+                          <span className="absolute bottom-2 right-2 flex items-center gap-1 rounded-full bg-[#081426]/85 px-2 py-1 text-[10px] text-white backdrop-blur">
+                            <Images size={11} />
+                            {item.images.length} Photos
+                          </span>
+                        </div>
+
+                        <div className="px-2 pb-2 pt-3">
+                          <h4 className="line-clamp-2 text-xs font-semibold leading-5 text-white transition-colors group-hover:text-cyan-300 sm:text-sm">
+                            {item.title}
+                          </h4>
+
+                          {item.date && (
+                            <p className="mt-1 text-[10px] text-slate-400">
+                              {item.date}
+                            </p>
+                          )}
+                        </div>
+                      </Link>
+                    </motion.article>
+                  </motion.div>
+                ))}
+              </div>
+            </div>
+          ))}
         </div>
 
-        <SectionHeading
-          index="05"
-          eyebrow="VISUAL ARCHIVE"
-          title="Gallery"
-          titleAccent="Preview"
-          description="Asymmetric editorial frames reserved for approved campus, laboratory, and event photography with verified captions."
-          action={{ label: "Open Gallery", href: "/gallery" }}
-        />
-
-        <div className="ds-editorial-grid gap-5">
-          {galleryFrames.map((frame, idx) => (
-            <Reveal
-              key={frame.id}
-              delay={idx * 0.08}
-              className={frame.spanClass}
-            >
-              <figure
-                className={`ds-corner-ticks flex h-full w-full flex-col justify-between rounded-[var(--radius-md)] border p-6 md:p-8 ${
-                  frame.dark
-                    ? "ds-bg-mesh-navy ds-grain border-[rgba(148,184,255,0.22)] text-[var(--ink-dark-primary)]"
-                    : "ds-corner-ticks-dark ds-bg-grid-light border-dashed border-[var(--surface-slate)] bg-[var(--surface-mist)] text-[var(--ink-950)]"
-                }`}
-              >
-                <div className="flex items-center justify-between gap-3">
-                  <span
-                    className={`ds-type-label ${
-                      frame.dark
-                        ? "text-[var(--cyan-300)]"
-                        : "text-[var(--electric-700)]"
-                    }`}
-                  >
-                    {frame.id} &mdash; PHOTO PLACEHOLDER
-                  </span>
-                  <div
-                    className={`flex h-9 w-9 items-center justify-center rounded-[var(--radius-sm)] border ${
-                      frame.dark
-                        ? "border-[rgba(34,211,238,0.34)] bg-[rgba(16,32,66,0.72)] text-[var(--cyan-300)]"
-                        : "border-[var(--color-border-accent)] bg-[var(--surface-pure)] text-[var(--electric-700)]"
-                    }`}
-                  >
-                    <ImageIcon className="h-4 w-4" aria-hidden="true" />
-                  </div>
-                </div>
-
-                <figcaption className="mt-10">
-                  <p className="font-display text-lg font-semibold md:text-xl">
-                    {frame.label}
-                  </p>
-                  <p
-                    className={`mt-1.5 text-[var(--text-body-sm)] ${
-                      frame.dark
-                        ? "text-[var(--ink-dark-secondary)]"
-                        : "text-[var(--ink-500)]"
-                    }`}
-                  >
-                    {frame.caption}
-                  </p>
-                </figcaption>
-              </figure>
-            </Reveal>
-          ))}
+        <div className="mt-14 text-center">
+          <Link
+            href="/gallery"
+            className="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 px-6 py-2.5 text-xs text-cyan-300 transition hover:bg-cyan-400 hover:text-[#081426]"
+          >
+            View All Memories <ArrowUpRight size={15} />
+          </Link>
         </div>
       </div>
     </section>

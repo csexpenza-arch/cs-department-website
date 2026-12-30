@@ -1,0 +1,21 @@
+# Homepage content update
+
+Updated homepage components:
+- src/components/home/HeroSection.tsx
+- src/components/home/AboutPreview.tsx
+- src/components/home/ProgrammesPreview.tsx
+- src/components/home/HighlightsPreview.tsx
+- src/components/home/FacultyPreview.tsx
+- src/components/home/GalleryPreview.tsx
+- src/components/home/ContactCta.tsx
+- src/components/layout/SiteFooter.tsx
+
+Validation:
+- `npm run lint`: passed with no errors or warnings.
+- `npm run build`: could not run in the preparation environment because Next.js could not download its Linux SWC binary (network/DNS unavailable). Run it locally after replacing the files.
+- TypeScript check was blocked by an existing `LayoutProps` type error in `src/app/layout.tsx`; no TypeScript errors were reported in the edited homepage files.
+
+Content notes:
+- Faculty preview uses existing local faculty portraits and the existing faculty content data.
+- No campus/laboratory/event gallery photographs were present in the uploaded project archive. The homepage gallery preview therefore uses the department logo rather than invented photo placeholders.
+- College-wide contact details are labelled as college-wide.

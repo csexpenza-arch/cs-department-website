@@ -1,281 +1,400 @@
+
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
+import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { Expand, Image as ImageIcon, X } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  CalendarDays,
+  Camera,
+  Images,
+  X,
+  Sparkles,
+} from "lucide-react";
+import { galleryYears } from "@/content/gallery";
 
-type GalleryCategory = "All" | "Campus" | "Laboratories" | "Events" | "Seminars";
-
-interface GallerySlotItem {
-  readonly id: string;
-  readonly category: Exclude<GalleryCategory, "All">;
-  readonly title: string;
-  readonly caption: string;
-  readonly aspectClass: string;
-  readonly dark?: boolean;
-}
-
-const CATEGORIES: readonly GalleryCategory[] = [
-  "All",
-  "Campus",
-  "Laboratories",
-  "Events",
-  "Seminars",
-];
-
-const GALLERY_SLOTS: readonly GallerySlotItem[] = [
-  {
-    id: "GAL-01",
-    category: "Campus",
-    title: "Department Block Exterior — Slot",
-    caption:
-      "[Approved campus or department building photograph, verified credit, and date pending.]",
-    aspectClass: "sm:col-span-2 lg:col-span-7 min-h-[20rem]",
-    dark: true,
-  },
-  {
-    id: "GAL-02",
-    category: "Laboratories",
-    title: "Computing Laboratory — Slot",
-    caption:
-      "[Approved photograph of primary computing laboratory facilities pending.]",
-    aspectClass: "lg:col-span-5 min-h-[20rem]",
-  },
-  {
-    id: "GAL-03",
-    category: "Events",
-    title: "Annual Department Event — Slot",
-    caption:
-      "[Approved event photography with verified event title and date pending.]",
-    aspectClass: "lg:col-span-4 min-h-[16rem]",
-  },
-  {
-    id: "GAL-04",
-    category: "Seminars",
-    title: "Guest Lecture / Seminar — Slot",
-    caption:
-      "[Approved photograph from a verified technical seminar or workshop pending.]",
-    aspectClass: "lg:col-span-4 min-h-[16rem]",
-    dark: true,
-  },
-  {
-    id: "GAL-05",
-    category: "Events",
-    title: "Student Association Activity — Slot",
-    caption:
-      "[Approved group or activity photograph pending institutional clearance.]",
-    aspectClass: "lg:col-span-4 min-h-[16rem]",
-  },
-  {
-    id: "GAL-06",
-    category: "Laboratories",
-    title: "Practical / Project Session — Slot",
-    caption:
-      "[Approved image documenting laboratory coursework or student projects pending.]",
-    aspectClass: "lg:col-span-6 min-h-[16rem]",
-  },
-  {
-    id: "GAL-07",
-    category: "Campus",
-    title: "Academic Environment — Slot",
-    caption:
-      "[Approved classroom, library, or seminar hall photograph pending.]",
-    aspectClass: "lg:col-span-6 min-h-[16rem]",
-    dark: true,
-  },
-];
+type ActivePhoto = {
+  title: string;
+  year: string;
+  images: string[];
+  index: number;
+};
 
 export function GalleryGrid() {
-  const [selectedCategory, setSelectedCategory] =
-    useState<GalleryCategory>("All");
-  const [activeItem, setActiveItem] = useState<GallerySlotItem | null>(null);
+  const [selectedYear, setSelectedYear] = useState(galleryYears[0].year);
+  const [activePhoto, setActivePhoto] = useState<ActivePhoto | null>(null);
   const prefersReducedMotion = useReducedMotion();
-  const closeButtonRef = useRef<HTMLButtonElement>(null);
 
-  const filteredItems =
-    selectedCategory === "All"
-      ? GALLERY_SLOTS
-      : GALLERY_SLOTS.filter((item) => item.category === selectedCategory);
+  const currentYear =
+    galleryYears.find((year) => year.year === selectedYear) ?? galleryYears[0];
+
+  const totalPhotos = currentYear.items.reduce(
+    (total, item) => total + item.images.length,
+    0
+  );
+
+  const closeLightbox = () => setActivePhoto(null);
+
+  const showNext = () => {
+    setActivePhoto((current) => {
+      if (!current) return null;
+
+      return {
+        ...current,
+        index: (current.index + 1) % current.images.length,
+      };
+    });
+  };
+
+  const showPrevious = () => {
+    setActivePhoto((current) => {
+      if (!current) return null;
+
+      return {
+        ...current,
+        index:
+          (current.index - 1 + current.images.length) %
+          current.images.length,
+      };
+    });
+  };
 
   useEffect(() => {
-    if (!activeItem) return;
+    if (!activePhoto) return;
 
-    const prevOverflow = document.body.style.overflow;
+    const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    closeButtonRef.current?.focus();
 
-    const onKeyDown = (event: KeyboardEvent) => {
+    const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        setActiveItem(null);
+        setActivePhoto(null);
+      }
+
+      if (event.key === "ArrowRight") {
+        setActivePhoto((current) => {
+          if (!current) return null;
+          return {
+            ...current,
+            index: (current.index + 1) % current.images.length,
+          };
+        });
+      }
+
+      if (event.key === "ArrowLeft") {
+        setActivePhoto((current) => {
+          if (!current) return null;
+          return {
+            ...current,
+            index:
+              (current.index - 1 + current.images.length) %
+              current.images.length,
+          };
+        });
       }
     };
 
-    window.addEventListener("keydown", onKeyDown);
+    window.addEventListener("keydown", handleKeyDown);
+
     return () => {
-      document.body.style.overflow = prevOverflow;
-      window.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [activeItem]);
+  }, [activePhoto !== null]);
 
   return (
-    <div>
-      {/* Category Filter Strip */}
-      <div
-        role="tablist"
-        aria-label="Filter gallery placeholders by category"
-        className="mb-10 flex flex-wrap gap-2.5 border-b border-[var(--color-border-default)] pb-6"
-      >
-        {CATEGORIES.map((category) => {
-          const isActive = selectedCategory === category;
-          return (
-            <button
-              key={category}
-              type="button"
-              role="tab"
-              aria-selected={isActive}
-              onClick={() => setSelectedCategory(category)}
-              className={`rounded-[var(--radius-sm)] border px-4 py-2 font-mono text-[var(--text-micro)] uppercase tracking-[0.1em] transition-colors duration-[var(--duration-fast)] ${
-                isActive
-                  ? "border-[var(--navy-900)] bg-[var(--navy-900)] text-[var(--cyan-300)]"
-                  : "border-[var(--color-border-default)] bg-[var(--surface-pure)] text-[var(--ink-700)] hover:border-[var(--electric-600)] hover:text-[var(--electric-700)]"
-              }`}
-            >
-              {category}
-            </button>
-          );
-        })}
-      </div>
+    <div className="space-y-8">
+      {/* Year Selection */}
+      <div className="rounded-2xl border border-slate-200 bg-white p-3 shadow-sm sm:p-5">
+        <div className="mb-4 flex items-center gap-2">
+          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#081426] text-cyan-400">
+            <CalendarDays size={17} />
+          </div>
 
-      {/* Responsive Asymmetric Placeholder Grid */}
-      <div className="ds-editorial-grid gap-5">
-        <AnimatePresence mode="popLayout">
-          {filteredItems.map((item) => (
-            <motion.div
-              key={item.id}
-              layout={!prefersReducedMotion}
-              initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.98 }}
-              transition={{ duration: prefersReducedMotion ? 0.01 : 0.28 }}
-              className={`col-span-12 ${item.aspectClass}`}
-            >
+          <div>
+            <p className="text-[10px] font-semibold tracking-[0.2em] text-cyan-700">
+              EXPLORE THE ARCHIVE
+            </p>
+            <h2 className="text-sm font-bold text-[#081426]">
+              Select Academic Year
+            </h2>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-2 gap-2">
+          {galleryYears.map((year, index) => {
+            const isSelected = selectedYear === year.year;
+
+            return (
               <button
+                key={year.year}
                 type="button"
-                onClick={() => setActiveItem(item)}
-                className={`group ds-corner-ticks flex h-full w-full flex-col justify-between rounded-[var(--radius-md)] border p-6 text-left transition-colors duration-[var(--duration-fast)] md:p-8 ${
-                  item.dark
-                    ? "ds-bg-mesh-navy ds-grain border-[rgba(148,184,255,0.22)] text-[var(--ink-dark-primary)] hover:border-[var(--cyan-400)]"
-                    : "ds-corner-ticks-dark ds-bg-grid-light border-dashed border-[var(--surface-slate)] bg-[var(--surface-pure)] text-[var(--ink-950)] hover:border-[var(--electric-600)]"
-                }`}
+                onClick={() => {
+                  setSelectedYear(year.year);
+                  setActivePhoto(null);
+                }}
+                className={`rounded-xl border px-3 py-4 text-left transition-all ${isSelected
+                    ? "border-cyan-500 bg-[#081426] text-white shadow-lg shadow-cyan-950/10"
+                    : "border-slate-200 bg-slate-50 text-slate-600 hover:border-cyan-300 hover:bg-cyan-50"
+                  }`}
               >
-                <div className="flex w-full items-center justify-between gap-3">
-                  <span
-                    className={`ds-type-label ${
-                      item.dark
-                        ? "text-[var(--cyan-300)]"
-                        : "text-[var(--electric-700)]"
+                <span
+                  className={`mb-2 block font-mono text-[9px] tracking-[0.2em] ${isSelected ? "text-cyan-300" : "text-slate-400"
                     }`}
-                  >
-                    {item.id} &middot; {item.category}
-                  </span>
-                  <span
-                    className={`inline-flex h-9 w-9 items-center justify-center rounded-[var(--radius-sm)] border transition-transform duration-[var(--duration-fast)] group-hover:scale-105 ${
-                      item.dark
-                        ? "border-[rgba(34,211,238,0.34)] bg-[rgba(16,32,66,0.72)] text-[var(--cyan-300)]"
-                        : "border-[var(--color-border-accent)] bg-[var(--electric-100)] text-[var(--electric-700)]"
-                    }`}
-                  >
-                    <Expand aria-hidden="true" className="h-4 w-4" />
-                  </span>
-                </div>
+                >
+                  ACADEMIC YEAR 0{index + 1}
+                </span>
 
-                <div className="mt-8 flex flex-col gap-2">
-                  <div className="inline-flex items-center gap-2 opacity-75">
-                    <ImageIcon className="h-4 w-4" aria-hidden="true" />
-                    <span className="font-mono text-[10px] uppercase tracking-[0.08em]">
-                      Photo Placeholder — Pending Approved Media
-                    </span>
-                  </div>
-                  <p className="font-display text-lg font-semibold md:text-xl">
-                    {item.title}
-                  </p>
-                  <p
-                    className={`max-w-[34rem] text-[var(--text-body-sm)] leading-[var(--leading-body)] ${
-                      item.dark
-                        ? "text-[var(--ink-dark-secondary)]"
-                        : "text-[var(--ink-500)]"
+                <span className="block text-sm font-bold sm:text-base">
+                  {year.year}
+                </span>
+
+                <span
+                  className={`mt-1 block text-[10px] ${isSelected ? "text-slate-300" : "text-slate-500"
                     }`}
-                  >
-                    {item.caption}
-                  </p>
-                </div>
+                >
+                  {year.items.length} Events
+                </span>
               </button>
-            </motion.div>
-          ))}
-        </AnimatePresence>
+            );
+          })}
+        </div>
       </div>
 
-      {/* Lightbox Preview Modal */}
+      {/* Selected Year Summary */}
+      <div className="relative overflow-hidden rounded-2xl bg-[#081426] p-5 text-white sm:p-7">
+        <div className="absolute -right-10 -top-16 h-48 w-48 rounded-full border border-cyan-400/10" />
+        <div className="absolute -right-2 -top-8 h-32 w-32 rounded-full border border-cyan-400/10" />
+
+        <div className="relative">
+          <div className="mb-3 flex items-center gap-2 text-cyan-300">
+            <Sparkles size={15} />
+            <span className="font-mono text-[10px] tracking-[0.2em]">
+              SELECTED ACADEMIC YEAR
+            </span>
+          </div>
+
+          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
+            {currentYear.year}
+          </h2>
+
+          <p className="mt-2 max-w-lg text-xs leading-relaxed text-slate-400">
+            Explore the events, celebrations and memorable moments of our
+            department throughout this academic year.
+          </p>
+
+          <div className="mt-6 flex flex-wrap gap-6">
+            <div>
+              <p className="text-2xl font-bold text-cyan-300">
+                {currentYear.items.length.toString().padStart(2, "0")}
+              </p>
+              <p className="mt-1 text-[10px] tracking-wider text-slate-400">
+                EVENTS
+              </p>
+            </div>
+
+            <div className="h-10 w-px bg-white/10" />
+
+            <div>
+              <p className="text-2xl font-bold text-cyan-300">
+                {totalPhotos.toString().padStart(2, "0")}
+              </p>
+              <p className="mt-1 text-[10px] tracking-wider text-slate-400">
+                PHOTOGRAPHS
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Events of Selected Year */}
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={selectedYear}
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -8 }}
+          transition={{ duration: 0.25 }}
+          className="space-y-12"
+        >
+          {currentYear.items.map((item, eventIndex) => (
+            <motion.article
+              key={item.id}
+              id={item.id}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.05 }}
+              transition={{ duration: 0.35 }}
+              className="scroll-mt-24"
+            >
+              {/* Event Heading */}
+              <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3">
+                <div className="flex min-w-0 items-start gap-3">
+                  <span className="mt-0.5 font-mono text-xs font-semibold text-cyan-600">
+                    {String(eventIndex + 1).padStart(2, "0")}
+                  </span>
+
+                  <div className="min-w-0">
+                    <h3 className="text-base font-bold text-[#081426] sm:text-lg">
+                      {item.title}
+                    </h3>
+
+                    <div className="mt-1 flex flex-wrap items-center gap-2 text-[11px] text-slate-500">
+                      {item.date && (
+                        <span className="flex items-center gap-1">
+                          <CalendarDays size={11} />
+                          {item.date}
+                        </span>
+                      )}
+
+                      <span className="rounded-full bg-cyan-50 px-2 py-0.5 text-cyan-700">
+                        {item.category}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <span className="flex shrink-0 items-center gap-1.5 rounded-full bg-slate-100 px-2.5 py-1 text-[10px] font-semibold text-slate-600">
+                  <Images size={13} />
+                  {item.images.length} Photos
+                </span>
+              </div>
+
+              {/* Photo Grid */}
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3 md:grid-cols-4 lg:grid-cols-5">
+                {item.images.map((image, imageIndex) => (
+                  <motion.button
+                    key={image}
+                    type="button"
+                    onClick={() =>
+                      setActivePhoto({
+                        title: item.title,
+                        year: currentYear.year,
+                        images: item.images,
+                        index: imageIndex,
+                      })
+                    }
+                    whileHover={prefersReducedMotion ? undefined : { y: -3 }}
+                    className="group relative aspect-[4/3] overflow-hidden rounded-lg border border-slate-200 bg-slate-100 text-left shadow-sm transition hover:border-cyan-400 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
+                    aria-label={`View photo ${imageIndex + 1} of ${item.title}`}
+                  >
+                    <Image
+                      src={image}
+                      alt={`${item.title} - Photo ${imageIndex + 1}`}
+                      fill
+                      loading="lazy"
+                      sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
+                      className="object-cover transition-transform duration-500 group-hover:scale-110"
+                    />
+
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#081426]/60 via-transparent to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
+
+                    <span className="absolute bottom-2 left-2 rounded bg-[#081426]/80 px-2 py-1 font-mono text-[9px] text-white opacity-0 backdrop-blur transition-opacity group-hover:opacity-100">
+                      PHOTO {String(imageIndex + 1).padStart(2, "0")}
+                    </span>
+                  </motion.button>
+                ))}
+              </div>
+            </motion.article>
+          ))}
+        </motion.div>
+      </AnimatePresence>
+
+      {/* Fullscreen Lightbox */}
       <AnimatePresence>
-        {activeItem && (
-          <div
+        {activePhoto && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-[#030914]/95 p-3 backdrop-blur-md sm:p-6"
             role="dialog"
             aria-modal="true"
-            aria-labelledby="gallery-lightbox-title"
-            className="fixed inset-0 z-[var(--z-modal)] flex items-center justify-center p-4 md:p-8"
+            aria-label={`${activePhoto.title} photo viewer`}
+            onClick={closeLightbox}
           >
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: prefersReducedMotion ? 0.01 : 0.2 }}
-              onClick={() => setActiveItem(null)}
-              aria-hidden="true"
-              className="absolute inset-0 bg-[rgba(3,7,18,0.84)] backdrop-blur-md"
-            />
-            <motion.div
-              initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 12 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 12 }}
-              transition={{ duration: prefersReducedMotion ? 0.01 : 0.24 }}
-              className="ds-surface-abyss ds-corner-ticks relative z-[1] w-full max-w-2xl rounded-[var(--radius-md)] border border-[rgba(148,184,255,0.28)] p-6 md:p-8"
+            <div
+              className="relative flex h-full max-h-[850px] w-full max-w-6xl flex-col"
+              onClick={(event) => event.stopPropagation()}
             >
-              <div className="mb-5 flex items-center justify-between gap-4 border-b border-[rgba(148,184,255,0.16)] pb-4">
-                <span className="ds-type-label text-[var(--cyan-300)]">
-                  {activeItem.id} &middot; {activeItem.category}
-                </span>
+              {/* Header */}
+              <div className="mb-3 flex items-center justify-between gap-3 text-white">
+                <div className="min-w-0">
+                  <p className="truncate text-sm font-semibold text-cyan-300">
+                    {activePhoto.title}
+                  </p>
+                  <p className="mt-1 text-[10px] text-slate-400">
+                    {activePhoto.year} · Photo {activePhoto.index + 1} of{" "}
+                    {activePhoto.images.length}
+                  </p>
+                </div>
+
                 <button
-                  ref={closeButtonRef}
                   type="button"
-                  onClick={() => setActiveItem(null)}
-                  aria-label="Close image preview"
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-[var(--radius-sm)] border border-[rgba(148,184,255,0.25)] bg-[rgba(16,32,66,0.75)] text-[var(--ink-dark-primary)] transition-colors hover:border-[var(--cyan-400)] hover:text-[var(--cyan-300)]"
+                  onClick={closeLightbox}
+                  aria-label="Close gallery"
+                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/20 text-white transition hover:border-cyan-400 hover:text-cyan-300"
                 >
-                  <X className="h-4 w-4" aria-hidden="true" />
+                  <X size={19} />
                 </button>
               </div>
 
-              <div className="ds-bg-dots-dark flex aspect-[16/10] w-full flex-col items-center justify-center rounded-[var(--radius-sm)] border border-dashed border-[rgba(34,211,238,0.34)] bg-[rgba(3,7,18,0.7)] p-6 text-center">
-                <ImageIcon
-                  className="mb-3 h-8 w-8 text-[var(--cyan-400)]"
-                  aria-hidden="true"
-                />
-                <p className="ds-type-label text-[var(--ink-dark-primary)]">
-                  Approved High-Resolution Asset Pending
-                </p>
+              {/* Main Image */}
+              <div className="relative min-h-0 flex-1 overflow-hidden rounded-xl border border-white/10 bg-black/40">
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={activePhoto.images[activePhoto.index]}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.2 }}
+                    className="absolute inset-0"
+                  >
+                    <Image
+                      src={activePhoto.images[activePhoto.index]}
+                      alt={`${activePhoto.title} photo ${activePhoto.index + 1}`}
+                      fill
+                      priority
+                      sizes="100vw"
+                      className="object-contain"
+                    />
+                  </motion.div>
+                </AnimatePresence>
+
+                <button
+                  type="button"
+                  onClick={showPrevious}
+                  aria-label="Previous photo"
+                  className="absolute left-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/60 text-white backdrop-blur transition hover:border-cyan-400 hover:text-cyan-300"
+                >
+                  <ArrowLeft size={19} />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={showNext}
+                  aria-label="Next photo"
+                  className="absolute right-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/60 text-white backdrop-blur transition hover:border-cyan-400 hover:text-cyan-300"
+                >
+                  <ArrowRight size={19} />
+                </button>
               </div>
 
-              <h3
-                id="gallery-lightbox-title"
-                className="mt-5 font-display text-xl font-semibold text-[var(--ink-dark-primary)]"
-              >
-                {activeItem.title}
-              </h3>
-              <p className="mt-2 text-[var(--text-body-sm)] leading-[var(--leading-body)] text-[var(--ink-dark-secondary)]">
-                {activeItem.caption}
-              </p>
-            </motion.div>
-          </div>
+              {/* Footer */}
+              <div className="mt-3 flex items-center justify-between text-[10px] text-slate-400">
+                <span className="flex items-center gap-2">
+                  <Camera size={13} />
+                  DEPARTMENT PHOTO ARCHIVE
+                </span>
+
+                <span className="font-mono text-cyan-300">
+                  {String(activePhoto.index + 1).padStart(2, "0")} /{" "}
+                  {String(activePhoto.images.length).padStart(2, "0")}
+                </span>
+              </div>
+            </div>
+          </motion.div>
         )}
       </AnimatePresence>
     </div>

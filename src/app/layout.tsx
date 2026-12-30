@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { ThemeProvider } from "@/components/theme/ThemeProvider";
 import {
   Space_Grotesk,
   Instrument_Serif,
@@ -60,17 +61,23 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      data-theme="dark"
       className={`${spaceGrotesk.variable} ${instrumentSerif.variable} ${dmSans.variable} ${jetbrainsMono.variable} h-full`}
     >
       <body className="flex min-h-full flex-col antialiased selection:bg-[var(--cyan-300)] selection:text-[var(--navy-950)]">
-        <a href="#main-content" className="ds-skip-link">
-          Skip to main content
-        </a>
-        <SiteHeader />
-        <main id="main-content" className="flex flex-1 flex-col">
-          {children}
-        </main>
-        <SiteFooter />
+        <ThemeProvider>
+          <a href="#main-content" className="ds-skip-link">
+            Skip to main content
+          </a>
+
+          <SiteHeader />
+
+          <main id="main-content" className="flex flex-1 flex-col">
+            {children}
+          </main>
+
+          <SiteFooter />
+        </ThemeProvider>
       </body>
     </html>
   );
